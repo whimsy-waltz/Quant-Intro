@@ -1,0 +1,1854 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quant Primer — Beginner's Competition Guide</title>
+  <meta name="description" content="A beginner-friendly quantitative finance study guide for competition prep: market data basics, trends, regimes, indicators with graph case studies, risk metrics, honest backtesting, and the complete quant project workflow." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Header & Navigation -->
+  <header class="site-header" id="top">
+    <div class="header-inner container">
+      <a href="#top" class="brand" aria-label="Quant Primer Home">
+        <span class="brand-mark">Q//F</span>
+        <div class="brand-text">
+          <span class="brand-title">Quant Primer</span>
+          <span class="brand-sub">Beginner's Competition Guide</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Section Navigation">
+        <a href="#basics" class="nav-link" data-section="basics"><span class="nav-num">01</span>Data &amp; Trends</a>
+        <a href="#regimes" class="nav-link" data-section="regimes"><span class="nav-num">02</span>Regimes</a>
+        <a href="#indicators" class="nav-link" data-section="indicators"><span class="nav-num">03</span>Indicators</a>
+        <a href="#metrics" class="nav-link" data-section="metrics"><span class="nav-num">04</span>Metrics</a>
+        <a href="#risk" class="nav-link" data-section="risk"><span class="nav-num">05</span>Risk &amp; Sizing</a>
+        <a href="#backtesting" class="nav-link" data-section="backtesting"><span class="nav-num">06</span>Backtesting</a>
+        <a href="#workflow" class="nav-link" data-section="workflow"><span class="nav-num">07</span>Workflow</a>
+        <a href="#exemplar" class="nav-link" data-section="exemplar"><span class="nav-num">08</span>Worked Algo</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme">
+          <span class="theme-icon-light" aria-hidden="true">☀</span>
+          <span class="theme-icon-dark" aria-hidden="true">☾</span>
+          <span class="theme-label" id="themeLabel">Terminal</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-row">
+            <span class="tag-mono">QUANT COMPETITION STUDY MANUAL // ZERO TO SYSTEMATIC</span>
+          </div>
+          <h1 class="hero-title">
+            A Ground-Up Guide to <em>Quantitative Finance</em>.
+          </h1>
+          <p class="hero-lead">
+            Instead of trading on gut feelings or drawing guesswork lines on charts, quantitative finance uses historical price and volume data, clear math formulas, and honest computer testing to find repeatable market edges. This guide builds every essential concept from scratch—data basics, trends, regimes, indicators, metrics, portfolio sizing, stop-losses, and backtesting—before putting them all together into a quant project workflow and a complete worked-out algorithm.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#basics" class="btn btn-primary">Start From Lesson 01 →</a>
+            <a href="#exemplar" class="btn btn-secondary">Jump to Worked Algo Example</a>
+          </div>
+
+          <div class="hero-EquationStrip">
+            <div class="mini-stat">
+              <span class="mini-stat-label">HOW WE LEARN</span>
+              <span class="mini-stat-value">Plain Math → Real Graph Cases</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">WHAT WE AVOID</span>
+              <span class="mini-stat-value">Curve-Fitting &amp; Black Boxes</span>
+            </div>
+            <div class="mini-stat">
+              <span class="mini-stat-label">END GOAL</span>
+              <span class="mini-stat-value">Competition-Ready Fundamentals</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual: Three Ways Prices Move -->
+        <div class="hero-visual-card">
+          <div class="panel-header">
+            <div>
+              <span class="panel-kicker">INTERACTIVE PREVIEW</span>
+              <h2 class="panel-title">Three Ways Prices Move</h2>
+            </div>
+            <button type="button" class="btn-ghost-sm" id="btnResimHero">↻ Draw New Paths</button>
+          </div>
+
+          <div class="segmented-control" role="tablist" aria-label="Price Behaviour Examples">
+            <button type="button" class="seg-btn active" data-process="gbm">Steady Uptrend</button>
+            <button type="button" class="seg-btn" data-process="ou">Rubber-Band Range</button>
+            <button type="button" class="seg-btn" data-process="jump">Calm → Sudden Shock</button>
+          </div>
+
+          <div class="canvas-wrap hero-canvas-wrap">
+            <canvas id="heroMonteCarloCanvas" aria-label="Simulated Price Behaviour Paths"></canvas>
+          </div>
+
+          <div class="process-caption-bar" id="heroProcessInfo">
+            <code class="sde-code" id="heroSdeFormula">Next Price ≈ Current Price + Steady Upward Push + Daily Random Noise</code>
+            <span class="process-desc" id="heroProcessDesc">Each grey line is a possible future path starting at $100, while the teal line is the average. Even in a healthy uptrend, individual paths wiggle wildly along the way.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 Core Beginner Takeaways -->
+      <div class="container">
+        <div class="pillars-strip">
+          <div class="pillar-item">
+            <span class="pillar-index">01</span>
+            <div>
+              <h3>Understand the Data First</h3>
+              <p>Always know what a price bar represents, why percentages beat raw dollar prices, and how noisy markets really are.</p>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-index">02</span>
+            <div>
+              <h3>Match Tool to Behaviour</h3>
+              <p>Trend indicators work in trends and bleed in flat ranges; range indicators work in flat chop and fail in breakouts.</p>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-index">03</span>
+            <div>
+              <h3>Respect Risk &amp; Friction</h3>
+              <p>A brilliant signal loses money if trading fees eat your profit or if one oversized bet crashes your account.</p>
+            </div>
+          </div>
+          <div class="pillar-item">
+            <span class="pillar-index">04</span>
+            <div>
+              <h3>Test to Disprove, Not Impress</h3>
+              <p>A real edge survives unseen future data, nearby parameter changes, and double the expected fees.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 01: MARKET DATA BASICS & UNDERSTANDING TRENDS -->
+    <section class="section" id="basics">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="section-num">SECTION 01</span>
+            <span class="section-divider">/</span>
+            <span class="section-tag">PRELIMINARY I · FIRST PRINCIPLES</span>
+          </div>
+          <h2 class="section-title">Market Data Basics &amp; Understanding Trends</h2>
+          <p class="section-subtitle">
+            Before looking at any indicator or strategy, you need to speak the basic language of market data. Every quant dataset—whether stocks, futures, or crypto—boils down to price bars, percentage changes, volatility, and directional trends.
+          </p>
+        </div>
+
+        <!-- Part A: 3 First-Principles Cards with Concrete Numbers -->
+        <div class="basics-explainer-grid">
+          <article class="info-card">
+            <span class="card-badge badge-accent">BUILDING BLOCK 1</span>
+            <h3>What Is a Price Bar (OHLCV)?</h3>
+            <p>Markets trade continuously, so data feeds group every fixed slice of time (1 minute, 1 hour, or 1 day) into <strong>five numbers</strong>:</p>
+            <ul class="clean-list">
+              <li><strong>Open (O):</strong> First trade price of that period</li>
+              <li><strong>High (H) / Low (L):</strong> Highest and lowest price reached</li>
+              <li><strong>Close (C):</strong> Final trade price when the bar ended</li>
+              <li><strong>Volume (V):</strong> Total shares or contracts traded</li>
+            </ul>
+            <div class="worked-example-box">
+              <strong>Example 1-Hour Candle</strong>
+              <span><code>O=$100, H=$105, L=$99, C=$104, V=25,000</code><br />Buyers pushed price up +4% overall, with $6 of total high-to-low wiggle.</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <span class="card-badge badge-muted">BUILDING BLOCK 2</span>
+            <h3>Why Quants Use % Returns (Not Dollars)</h3>
+            <p>A <code>+$5</code> move means something completely different on a <code>$50</code> stock versus a <code>$500</code> stock. Quants convert raw prices into percentage returns so every asset and year sits on the same scale.</p>
+            <div class="formula-well">
+              <code>Simple Return: r_t = (P_t − P_{t−1}) / P_{t−1}</code>
+              <span class="formula-note">Log Return: <code>ln(P_t / P_{t−1})</code> — adds cleanly across multiple days!</span>
+            </div>
+            <div class="worked-example-box">
+              <strong>Worked Number Check</strong>
+              <span>Stock A rises <code>$50 → $55</code>: <code>(55−50)/50 = +10.0%</code>.<br />Stock B rises <code>$500 → $505</code>: <code>(505−500)/500 = +1.0%</code>.<br />Same $5 move, 10× different return!</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <span class="card-badge badge-warn">BUILDING BLOCK 3</span>
+            <h3>What Is Volatility (<code>σ</code>)?</h3>
+            <p>Volatility measures <strong>how wide and bumpy the swings are</strong> around the average return. Think of it as the market's "bumpiness"—it does not tell you whether price is going up or down, only how big each step tends to be.</p>
+            <ul class="clean-list">
+              <li><strong>Calm asset (<code>σ ≈ 0.5%/day</code>):</strong> Usually moves ±0.5% a day</li>
+              <li><strong>Wild asset (<code>σ ≈ 4.0%/day</code>):</strong> Regularly swings ±4% or more</li>
+            </ul>
+            <div class="worked-example-box">
+              <strong>Why It Matters for Risk</strong>
+              <span>Putting $10,000 into a 4%/day coin risks <strong>8× larger daily dollar swings</strong> ($400/day) than $10,000 in a 0.5%/day bond ($50/day).</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Part B: What a Trend Really Looks Like -->
+        <div class="subsection-head">
+          <h3>How Trends Actually Work (Staircases, Not Straight Lines)</h3>
+          <p>Beginners often picture a trend as a smooth diagonal arrow. In reality, prices advance in <strong>staircases</strong>: an energetic push upward (<em>impulse</em>), followed by a temporary pause or dip as early buyers take profits (<em>pullback</em>), followed by another push if big demand remains. When no real demand exists, false breakouts snap back immediately—a trap called a <strong>whipsaw</strong>.</p>
+        </div>
+
+        <!-- Part C: Annotated Trend Graph Case Studies -->
+        <div class="lab-card">
+          <div class="lab-top-bar">
+            <div>
+              <span class="panel-kicker">ANNOTATED GRAPH CASE STUDIES · TRENDS</span>
+              <h3>Reading Real Price Behaviour on a Chart</h3>
+            </div>
+            <div class="segmented-control" id="trendCaseTabs" aria-label="Select Trend Case Study">
+              <button type="button" class="seg-btn active" data-tcase="uptrend">Case 1: Staircase Uptrend</button>
+              <button type="button" class="seg-btn" data-tcase="reversal">Case 2: Trend Exhaustion &amp; Break</button>
+              <button type="button" class="seg-btn" data-tcase="whipsaw">Case 3: Sideways Whipsaw Trap</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap trend-canvas-wrap">
+            <canvas id="trendCaseCanvas" aria-label="Annotated Trend Case Study Price Graph"></canvas>
+          </div>
+
+          <div class="case-walkthrough-panel" id="trendCaseWalkthrough">
+            <div class="case-wt-head">
+              <h4 id="tcTitle">Case 1: How a Healthy Uptrend Moves in Higher Highs &amp; Higher Lows</h4>
+              <span class="hint-text">Match the numbered pins ① ② ③ directly on the chart above</span>
+            </div>
+            <div class="case-steps-grid">
+              <div class="case-step-card">
+                <span class="pin-badge">1</span>
+                <p id="tcStep1"><strong>Impulse Surge:</strong> Price breaks out from $100 to $114 as new buyers step in aggressively.</p>
+              </div>
+              <div class="case-step-card">
+                <span class="pin-badge pin-amber">2</span>
+                <p id="tcStep2"><strong>Healthy Pullback (Higher Low):</strong> Short-term traders take profit, dipping price to $109—crucially staying well above the old $100 floor.</p>
+              </div>
+              <div class="case-step-card">
+                <span class="pin-badge">3</span>
+                <p id="tcStep3"><strong>Trend Continuation (Higher High):</strong> Fresh buying pushes past the $114 peak to $126, confirming the upward staircase is intact.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 02: MARKET REGIMES -->
+    <section class="section section-tinted" id="regimes">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="section-num">SECTION 02</span>
+            <span class="section-divider">/</span>
+            <span class="section-tag">PRELIMINARY II · CHANGING MARKET WEATHER</span>
+          </div>
+          <h2 class="section-title">Market Regimes: Why Markets Change Personality</h2>
+          <p class="section-subtitle">
+            Think of market regimes like <strong>seasons or weather</strong>. You would not wear a winter coat on a tropical beach—and you should not run a quiet range-trading strategy during a violent market crash. Every regime can be understood by asking just two simple questions: <em>(1) Is price drifting steadily or bouncing sideways? (2) Are swings calm or turbulent?</em>
+          </p>
+        </div>
+
+        <!-- One-by-One Guide to the 4 Regimes + Interactive Explorer -->
+        <div class="lab-card">
+          <div class="lab-top-bar">
+            <div>
+              <span class="panel-kicker">INTERACTIVE REGIME TIMELINE</span>
+              <h3>One Asset Passing Through All Four Market Personalities</h3>
+            </div>
+            <div class="segmented-control" id="regimeHighlightTabs">
+              <button type="button" class="seg-btn active" data-regime="all">Show All 4</button>
+              <button type="button" class="seg-btn" data-regime="bull">I. Calm Uptrend</button>
+              <button type="button" class="seg-btn" data-regime="range">II. Calm Sideways</button>
+              <button type="button" class="seg-btn" data-regime="crisis">III. Panic Crash</button>
+              <button type="button" class="seg-btn" data-regime="chop">IV. Wild Chop</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap regime-canvas-wrap">
+            <canvas id="regimeCanvas" aria-label="Multi-Regime Market Price and Rolling Volatility Timeline"></canvas>
+          </div>
+
+          <div class="regime-inspector-grid" id="regimeInspector">
+            <div class="regime-card active-regime" data-rcard="bull">
+              <div class="rcard-head">
+                <span class="regime-dot dot-bull"></span>
+                <h4>I. Calm Uptrend</h4>
+              </div>
+              <p class="rcard-stats"><code>Drift: Up</code> · <code>Swings: Calm</code></p>
+              <p>Steady climb with small dips that buyers quickly absorb. Notice how low the yellow volatility line stays at the bottom.</p>
+              <div class="rcard-tags">
+                <span class="rtag-good">✓ Trend-following thrives</span>
+                <span class="rtag-bad">✗ Shorting highs loses</span>
+              </div>
+            </div>
+
+            <div class="regime-card active-regime" data-rcard="range">
+              <div class="rcard-head">
+                <span class="regime-dot dot-range"></span>
+                <h4>II. Calm Sideways Range</h4>
+              </div>
+              <p class="rcard-stats"><code>Drift: Flat</code> · <code>Swings: Tight</code></p>
+              <p>Price bounces back and forth inside a box. Every breakout stalls and snaps back toward the middle.</p>
+              <div class="rcard-tags">
+                <span class="rtag-good">✓ Buy dips / sell spikes</span>
+                <span class="rtag-bad">✗ Breakout bots bleed</span>
+              </div>
+            </div>
+
+            <div class="regime-card active-regime" data-rcard="crisis">
+              <div class="rcard-head">
+                <span class="regime-dot dot-crisis"></span>
+                <h4>III. High-Vol Panic Crash</h4>
+              </div>
+              <p class="rcard-stats"><code>Drift: Sharp Down</code> · <code>Swings: 3×–5×</code></p>
+              <p>Fear triggers forced selling. The yellow volatility meter spikes well past the red 22% line and "cheap" dips keep falling.</p>
+              <div class="rcard-tags">
+                <span class="rtag-good">✓ Cut size / short trend</span>
+                <span class="rtag-bad">✗ Buying dips gets crushed</span>
+              </div>
+            </div>
+
+            <div class="regime-card active-regime" data-rcard="chop">
+              <div class="rcard-head">
+                <span class="regime-dot dot-chop"></span>
+                <h4>IV. High-Vol Chop</h4>
+              </div>
+              <p class="rcard-stats"><code>Drift: Unclear</code> · <code>Swings: Wild</code></p>
+              <p>Huge up-and-down swings with no lasting direction. The hardest regime for beginners—tight stop-losses get hit repeatedly.</p>
+              <div class="rcard-tags">
+                <span class="rtag-good">✓ Trade tiny or stay cash</span>
+                <span class="rtag-bad">✗ Over-trading burns fees</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How Quants Measure Regimes With Worked Examples -->
+        <div class="detection-row mt-lg">
+          <div class="detection-intro">
+            <span class="tag-mono">HOW QUANTS DETECT REGIMES</span>
+            <h3>Two Simple Formulas to Measure the Active Regime</h3>
+            <p>You cannot cheat by looking at the future ("I know March was a crash"). Your code must detect the regime using <strong>only past bars up to today</strong>. Here are two easy, beginner-friendly detectors:</p>
+          </div>
+          <div class="detection-methods">
+            <div class="method-item">
+              <span class="method-num">01</span>
+              <div>
+                <h4>Efficiency Ratio (ER) — "Straight Line vs. Zig-Zag"</h4>
+                <p><code>ER = Net Distance Moved / Total Wiggly Path Traveled</code>.<br /><strong>Example:</strong> If price climbs $2 every day for 5 days from $100 to $110, <code>ER = $10 / $10 = 1.00</code> (pure trend!). If it bounces +$5, −$5, +$5, −$5 ending back at $100, <code>ER = $0 / $20 = 0.00</code> (pure sideways chop!).</p>
+              </div>
+            </div>
+            <div class="method-item">
+              <span class="method-num">02</span>
+              <div>
+                <h4>Volatility Ratio — "Is Today Bumpier Than Normal?"</h4>
+                <p><code>Vol Ratio = Recent 15-Day Volatility / Normal 90-Day Volatility</code>.<br /><strong>Example:</strong> Normally the asset swings 1.0% per day, but over the past 15 days it started swinging 2.5% per day. <code>Vol Ratio = 2.5 / 1.0 = 2.5×</code>—an automatic warning light telling your bot to shrink position sizes.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 03: BASIC INDICATORS — FOUNDATIONS, ONE-BY-ONE & CASE STUDIES -->
+    <section class="section" id="indicators">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="section-num">SECTION 03</span>
+            <span class="section-divider">/</span>
+            <span class="section-tag">PRELIMINARY III · INDICATORS STEP BY STEP</span>
+          </div>
+          <h2 class="section-title">Basic Indicators: Foundations, Deep Dive &amp; Case Studies</h2>
+          <p class="section-subtitle">
+            First, let's clear up the biggest beginner myth: <strong>indicators are not crystal balls</strong>. Every indicator is simply a calculator formula applied to the last <code>N</code> past bars of price or volume to summarize one specific behaviour—such as trend direction, stretch from normal, speed, or bumpiness.
+          </p>
+        </div>
+
+        <!-- Step 1: Establish the Basic Info About Indicators -->
+        <div class="basics-explainer-grid">
+          <article class="info-card">
+            <span class="card-badge badge-accent">CORE IDEA 1</span>
+            <h3>What Is a Rolling Lookback Window (<code>N</code>)?</h3>
+            <p>Suppose you want a 5-day average price today. You take the last 5 closing prices, average them, and tomorrow drop the oldest day and add the newest day. That sliding window of length <code>N</code> is how almost all indicators work.</p>
+            <div class="worked-example-box">
+              <strong>5-Day Rolling Window Example</strong>
+              <span>Prices: <code>$100, $102, $104, $103, $106</code><br />Average = <code>515 / 5 = $103.00</code>.<br />Next day closes at <code>$108</code> → drop <code>$100</code>, add <code>$108</code> → new avg = <code>$104.60</code>.</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <span class="card-badge badge-warn">CORE IDEA 2</span>
+            <h3>The Speed vs. Noise Trade-Off</h3>
+            <p>Picking lookback <code>N</code> is always a compromise between reacting fast and avoiding fake alarms:</p>
+            <ul class="clean-list">
+              <li><strong>Short window (e.g., <code>N=5</code>):</strong> Turns immediately when price shifts, but gets fooled by tiny daily noise.</li>
+              <li><strong>Long window (e.g., <code>N=50</code>):</strong> Ignores noise smoothly, but warns you late after half the move already happened (<strong>lag</strong>).</li>
+            </ul>
+          </article>
+
+          <article class="info-card">
+            <span class="card-badge badge-muted">CORE IDEA 3</span>
+            <h3>The "One Indicator Per Job" Rule</h3>
+            <p>Newcomers often stack 4 similar momentum oscillators (like RSI + Stochastic + CCI + Williams %R) thinking four votes are safer than one. They aren't—they all measure the same thing and flash the same false signals together.</p>
+            <div class="worked-example-box">
+              <strong>Healthy 4-Job Stack</strong>
+              <span>1. <strong>Trend:</strong> EMA &nbsp;·&nbsp; 2. <strong>Stretch:</strong> Z-Score/RSI<br />3. <strong>Risk Scale:</strong> ATR &nbsp;·&nbsp; 4. <strong>Crowd Flow:</strong> RVOL</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Step 2: Go One-by-One Over Each Core Indicator -->
+        <div class="subsection-head">
+          <h3>The 6 Essential Indicators — Explained One by One</h3>
+          <p>Read through what each indicator actually calculates, see a concrete number example, and learn both when it shines and when it traps beginners.</p>
+        </div>
+
+        <div class="deep-dive-stack">
+          <!-- Indicator 1: SMA & EMA -->
+          <article class="deep-dive-card">
+            <div class="dd-left">
+              <div class="dd-header">
+                <span class="dd-num">01</span>
+                <h4>Moving Averages (SMA &amp; EMA)</h4>
+                <span class="dd-role">JOB: TREND DIRECTION</span>
+              </div>
+              <p><strong>Plain-English Meaning:</strong> Moving averages smooth out jagged day-to-day zig-zags so you can see the underlying direction at a glance. An <strong>SMA (Simple Moving Average)</strong> treats all <code>N</code> days equally. An <strong>EMA (Exponential Moving Average)</strong> gives extra weight to the most recent bars so it reacts quicker when a trend starts or ends.</p>
+              <div class="formula-well">
+                <code>SMA_N = Sum of last N closes / N  |  EMA_t = α·Price_t + (1−α)·EMA_{t−1}</code>
+                <span class="formula-note">For a 9-day EMA, weight <code>α = 2 / (9 + 1) = 20%</code> goes on today's close and 80% on yesterday's EMA.</span>
+              </div>
+            </div>
+            <div class="dd-right">
+              <div class="dd-box-use">
+                <strong>HOW TO USE IT IN PRACTICE</strong>
+                Compare a fast average (like <code>EMA 12</code>) against a slow average (like <code>EMA 35</code>). When Fast crosses above Slow, an uptrend has begun; while Price holds above the Slow EMA during dips, you stay in the trade.
+              </div>
+              <div class="dd-box-fail">
+                <strong>WHEN IT FAILS (BEGINNER TRAP)</strong>
+                In a flat sideways market, Fast and Slow EMAs cross back and forth repeatedly—making you buy near the top of the box and sell near the bottom (whipsaw bleed).
+              </div>
+            </div>
+          </article>
+
+          <!-- Indicator 2: Bollinger Bands & Rolling Z-Score -->
+          <article class="deep-dive-card">
+            <div class="dd-left">
+              <div class="dd-header">
+                <span class="dd-num">02</span>
+                <h4>Bollinger Bands &amp; Rolling Z-Score</h4>
+                <span class="dd-role">JOB: STRETCH &amp; SQUEEZE</span>
+              </div>
+              <p><strong>Plain-English Meaning:</strong> Measures how far price has stretched away from its recent average, measured in units of normal volatility (standard deviations, <code>σ</code>). The middle line is the 20-bar SMA; the Upper and Lower Bands sit <code>±2σ</code> away, widening in storms and pinching tight when markets go quiet.</p>
+              <div class="formula-well">
+                <code>Z-Score = (Price − 20-bar SMA) / 20-bar StdDev</code>
+                <span class="formula-note"><strong>Example:</strong> If average price is <code>$100</code> and typical swing <code>σ = $4</code>, a drop to <code>$91</code> gives <code>Z = (91−100)/4 = −2.25</code> (unusually stretched downward!).</span>
+              </div>
+            </div>
+            <div class="dd-right">
+              <div class="dd-box-use">
+                <strong>HOW TO USE IT IN PRACTICE</strong>
+                Two distinct uses: (1) In calm sideways ranges, <code>Z &lt; −2</code> spots temporary panic dips likely to snap back to <code>$100</code>. (2) When the bands pinch super tight ("Squeeze"), the calm before the storm often precedes an explosive breakout.
+              </div>
+              <div class="dd-box-fail">
+                <strong>WHEN IT FAILS (BEGINNER TRAP)</strong>
+                Selling blindly just because price touches the Upper Band during a real breakout is deadly—in strong trends, price "walks the band" higher for weeks.
+              </div>
+            </div>
+          </article>
+
+          <!-- Indicator 3: RSI -->
+          <article class="deep-dive-card">
+            <div class="dd-left">
+              <div class="dd-header">
+                <span class="dd-num">03</span>
+                <h4>RSI (Relative Strength Index, 0 to 100)</h4>
+                <span class="dd-role">JOB: BUYING VS. SELLING SPEED</span>
+              </div>
+              <p><strong>Plain-English Meaning:</strong> Compares the average size of recent "up" closes against recent "down" closes over the last <code>N</code> bars (commonly 14) and squashes the answer onto a neat <code>0</code> to <code>100</code> scoreboard. <code>RSI = 50</code> means balanced tug-of-war; <code>&gt; 70</code> means fast recent buying; <code>&lt; 30</code> means heavy recent selling.</p>
+              <div class="formula-well">
+                <code>RSI = 100 − [ 100 / (1 + Avg Gain / Avg Loss) ]</code>
+                <span class="formula-note"><strong>Example:</strong> If upward moves averaged <code>+$2.00</code> and downward moves averaged <code>−$0.50</code>, ratio is <code>4.0</code> → <code>RSI = 100 − (100 / 5) = 80</code>.</span>
+              </div>
+            </div>
+            <div class="dd-right">
+              <div class="dd-box-use">
+                <strong>HOW TO USE IT IN PRACTICE</strong>
+                Use a short RSI (like <code>RSI 5</code> or <code>14</code>) to time cheap entries <em>in the direction of an existing uptrend</em>—buying when RSI dips briefly below 35 while price is still above its long-term EMA.
+              </div>
+              <div class="dd-box-fail">
+                <strong>WHEN IT FAILS (BEGINNER TRAP)</strong>
+                RSI can stay below 30 all the way down a −40% crash! Buying blindly on "RSI &lt; 30 = cheap" without checking volatility or trend is how accounts blow up.
+              </div>
+            </div>
+          </article>
+
+          <!-- Indicator 4: MACD -->
+          <article class="deep-dive-card">
+            <div class="dd-left">
+              <div class="dd-header">
+                <span class="dd-num">04</span>
+                <h4>MACD &amp; Momentum Histogram</h4>
+                <span class="dd-role">JOB: TREND ACCELERATION</span>
+              </div>
+              <p><strong>Plain-English Meaning:</strong> Measures whether a trend is speeding up or running out of gas. It subtracts a slow moving average (<code>EMA 26</code>) from a fast one (<code>EMA 12</code>) to get the <strong>MACD Line</strong>, then compares that line to its own 9-bar average to draw the <strong>Histogram bars</strong>.</p>
+              <div class="formula-well">
+                <code>MACD = EMA_12 − EMA_26  |  Histogram = MACD − EMA_9(MACD)</code>
+                <span class="formula-note">Tall green histogram bars = trend accelerating upward. Shrinking bars = upward push is slowing down.</span>
+              </div>
+            </div>
+            <div class="dd-right">
+              <div class="dd-box-use">
+                <strong>HOW TO USE IT IN PRACTICE</strong>
+                Great for spotting when a trend is gaining fresh speed (histogram flips from negative to positive) or losing steam before price actually reverses.
+              </div>
+              <div class="dd-box-fail">
+                <strong>WHEN IT FAILS (BEGINNER TRAP)</strong>
+                Raw MACD is measured in dollars ($2 on a $50 stock vs. $20 on a $500 stock). Always divide MACD by price or ATR before comparing across different assets.
+              </div>
+            </div>
+          </article>
+
+          <!-- Indicator 5: ATR -->
+          <article class="deep-dive-card">
+            <div class="dd-left">
+              <div class="dd-header">
+                <span class="dd-num">05</span>
+                <h4>ATR (Average True Range)</h4>
+                <span class="dd-role">JOB: RISK &amp; POSITION SIZING</span>
+              </div>
+              <p><strong>Plain-English Meaning:</strong> ATR does <strong>not</strong> tell you whether price will go up or down—it tells you how big an average bar's total high-to-low move is (including overnight price jumps!). It is the most useful beginner tool for deciding <strong>how much money to bet</strong>.</p>
+              <div class="formula-well">
+                <code>True Range = max(High−Low, |High−PrevClose|, |Low−PrevClose|)</code>
+                <span class="formula-note"><strong>Sizing Example:</strong> Stock A moves <code>$1/day</code> (ATR=$1). Stock B moves <code>$4/day</code> (ATR=$4). Buying <code>400</code> shares of A and <code>100</code> shares of B risks the exact same <code>$400/day</code>!</span>
+              </div>
+            </div>
+            <div class="dd-right">
+              <div class="dd-box-use">
+                <strong>HOW TO USE IT IN PRACTICE</strong>
+                (1) Set position size inversely proportional to ATR (<code>Size ∝ 1 / ATR</code>). (2) Place stop-losses at <code>2 × ATR</code> or <code>2.5 × ATR</code> so normal daily noise doesn't accidentally kick you out.
+              </div>
+              <div class="dd-box-fail">
+                <strong>WHEN IT FAILS (BEGINNER TRAP)</strong>
+                Because ATR averages the last 14 bars, on Day 1 of a sudden shock it takes a few bars to catch up—so pair it with a maximum dollar loss cap.
+              </div>
+            </div>
+          </article>
+
+          <!-- Indicator 6: RVOL & VWAP -->
+          <article class="deep-dive-card">
+            <div class="dd-left">
+              <div class="dd-header">
+                <span class="dd-num">06</span>
+                <h4>Relative Volume (RVOL) &amp; VWAP</h4>
+                <span class="dd-role">JOB: CROWD PARTICIPATION</span>
+              </div>
+              <p><strong>Plain-English Meaning:</strong> Price alone can lie on a sleepy afternoon when barely anyone is trading. <strong>Relative Volume (RVOL)</strong> compares today's volume to the recent average to see if big crowds are actually participating. <strong>VWAP</strong> computes the average price weighted by where the most shares traded.</p>
+              <div class="formula-well">
+                <code>RVOL = Volume_t / Avg Volume (last N bars)  |  VWAP = Σ(Price · Vol) / Σ Vol</code>
+                <span class="formula-note"><strong>Example:</strong> Normal volume is 1.0M shares; today trades 3.2M → <code>RVOL = 3.2×</code> (real institutional conviction!).</span>
+              </div>
+            </div>
+            <div class="dd-right">
+              <div class="dd-box-use">
+                <strong>HOW TO USE IT IN PRACTICE</strong>
+                Only trust a range breakout when <code>RVOL &gt; 1.8×</code>—high volume confirms real buyers stepped in, filtering out thin, sleepy fakeouts.
+              </div>
+              <div class="dd-box-fail">
+                <strong>WHEN IT FAILS (BEGINNER TRAP)</strong>
+                Market open (9:30 AM) and close (4:00 PM) always have huge volume spikes. Compare intraday volume against the <em>same time of day</em>, not midnight volume!
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Step 3: Annotated Graph Case Studies Where Specific Indicators Catch Specific Behaviours -->
+        <div class="subsection-head">
+          <h3>Case Studies: Watch Each Indicator Catch a Real Behaviour on a Data Graph</h3>
+          <p>Select each real-world scenario below to see <em>exactly where</em> the indicator triggers on the graph, adjust the lookback slider <code>N</code> to see lag vs. sensitivity, and follow the numbered pins ① ② ③.</p>
+        </div>
+
+        <div class="lab-card">
+          <div class="lab-top-bar">
+            <div>
+              <span class="panel-kicker">ANNOTATED INDICATOR CASE STUDIES</span>
+              <h3>Matching the Right Indicator to the Right Price Behaviour</h3>
+            </div>
+            <div class="segmented-control" id="indCaseSelector" aria-label="Select Indicator Case Study">
+              <button type="button" class="seg-btn active" data-icase="ema_trend">Case 1: EMA + MACD (Trend)</button>
+              <button type="button" class="seg-btn" data-icase="bb_meanrev">Case 2: Z-Score + BB (Range Bounce)</button>
+              <button type="button" class="seg-btn" data-icase="squeeze_breakout">Case 3: Squeeze + RVOL (Breakout)</button>
+              <button type="button" class="seg-btn" data-icase="atr_crash">Case 4: Why RSI Fails &amp; ATR Saves You</button>
+            </div>
+          </div>
+
+          <div class="lab-controls-grid">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="indWindowSlider">Lookback Window (<code>N</code>)</label>
+                <output id="indWindowVal" class="mono-val">20 bars</output>
+              </div>
+              <input type="range" id="indWindowSlider" min="8" max="45" value="20" step="1" />
+              <span class="control-hint">Slide N up/down to observe smoothing vs. lag directly on the case graph</span>
+            </div>
+
+            <div class="control-group">
+              <span class="control-static-label">Chart Inspection</span>
+              <span class="legend-readout" id="indHoverReadout" style="margin-left:0;">Hover across the graph below to inspect exact bar values</span>
+            </div>
+          </div>
+
+          <div class="canvas-wrap ind-canvas-wrap">
+            <canvas id="indicatorCanvas" aria-label="Annotated Indicator Case Study Graph"></canvas>
+          </div>
+
+          <div class="case-walkthrough-panel">
+            <div class="case-wt-head">
+              <h4 id="indCaseTitle">Case 1: How EMA Crossovers &amp; MACD Catch a Sustained Trend</h4>
+              <span class="hint-text">Follow pins ① ② ③ on the top price chart &amp; bottom indicator panel</span>
+            </div>
+            <div class="case-steps-grid">
+              <div class="case-step-card">
+                <span class="pin-badge">1</span>
+                <p id="indStep1"><strong>Fast EMA Crosses Above Slow EMA:</strong> After a quiet base, buyers push price up. Fast EMA overtakes Slow EMA and MACD Histogram flips positive—signaling an early uptrend entry.</p>
+              </div>
+              <div class="case-step-card">
+                <span class="pin-badge pin-amber">2</span>
+                <p id="indStep2"><strong>Riding Through a Mid-Trend Dip:</strong> Price dips briefly, scaring naive traders. Notice Slow EMA keeps rising and stays below Fast EMA—holding you safely in the winning trend.</p>
+              </div>
+              <div class="case-step-card">
+                <span class="pin-badge pin-danger">3</span>
+                <p id="indStep3"><strong>Bearish Crossover Exit:</strong> Momentum fades (MACD shrinks below zero) and Fast EMA drops below Slow EMA—triggering a disciplined exit before larger losses.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 04: PERFORMANCE & RISK METRICS EXPLAINED -->
+    <section class="section section-tinted" id="metrics">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="section-num">SECTION 04</span>
+            <span class="section-divider">/</span>
+            <span class="section-tag">PRELIMINARY IV · MEASURING SUCCESS &amp; PAIN</span>
+          </div>
+          <h2 class="section-title">Performance &amp; Risk Metrics Explained Step-by-Step</h2>
+          <p class="section-subtitle">
+            Suppose Strategy A finishes the year up <code>+45%</code> and Strategy B also finishes up <code>+45%</code>. Are they equally good? <strong>Not even close</strong> if Strategy A crashed <code>−36%</code> halfway through the year and scared everyone into quitting, while Strategy B barely dipped <code>−5%</code>. Quant metrics measure <em>how smoothly and safely</em> profits were earned.
+          </p>
+        </div>
+
+        <!-- Visual Comparison Graph: Smooth vs Wild Ride to Same Profit -->
+        <div class="lab-card">
+          <div class="lab-top-bar">
+            <div>
+              <span class="panel-kicker">WHY PROFIT % ALONE LIES</span>
+              <h3>Same +45% Final Gain — Completely Different Risk &amp; Drawdown</h3>
+            </div>
+            <span class="hint-text">Notice how Drawdown measures the drop from the highest peak so far</span>
+          </div>
+
+          <div class="canvas-wrap metrics-canvas-wrap">
+            <canvas id="metricsDemoCanvas" aria-label="Comparison of Smooth High-Sharpe Equity Curve vs Volatile Deep-Drawdown Curve"></canvas>
+          </div>
+
+          <div class="chart-legend-strip">
+            <span class="legend-item"><i class="swatch swatch-net"></i> Steady Quant Strategy (Sharpe ≈ 2.1 · Max Drawdown −5%)</span>
+            <span class="legend-item"><i class="swatch swatch-dd"></i> Wild Rollercoaster Strategy (Sharpe ≈ 0.7 · Max Drawdown −36%)</span>
+          </div>
+        </div>
+
+        <!-- Filterable Metric Walkthrough Cards -->
+        <div class="subsection-head">
+          <h3>Every Key Metric on a Quant Report Card</h3>
+          <p>Filter by category below and inspect the plain-English math and worked number example for each metric.</p>
+        </div>
+
+        <div class="filter-bar">
+          <span class="filter-label">Filter Metrics:</span>
+          <div class="segmented-control" id="metricFilterBar">
+            <button type="button" class="seg-btn active" data-mfilter="all">All Metrics (8)</button>
+            <button type="button" class="seg-btn" data-mfilter="efficiency">Growth &amp; Smoothness</button>
+            <button type="button" class="seg-btn" data-mfilter="tail">Drawdown &amp; Crash Risk</button>
+            <button type="button" class="seg-btn" data-mfilter="sizing">Signals, Trades &amp; Fees</button>
+          </div>
+        </div>
+
+        <div class="cards-grid three-col" id="metricsGrid">
+          <!-- 1. CAGR & Volatility Drag -->
+          <article class="metric-card" data-mcat="efficiency">
+            <div class="mcard-top">
+              <span class="mcard-cat">COMPOUNDING</span>
+              <span class="mcard-bench">True Yearly Growth</span>
+            </div>
+            <h3>CAGR (Compound Annual Growth Rate)</h3>
+            <div class="formula-well">
+              <code>CAGR = (Ending Capital / Starting Capital)^{1 / Years} − 1</code>
+            </div>
+            <p>Your true steady yearly growth rate. Beware <strong>volatility drag</strong>: if you gain +50% on Day 1 ($100 → $150) and lose −50% on Day 2 ($150 → $75), the "average" daily return is 0%, yet you lost <strong>−25%</strong> of your money!</p>
+            <p class="mcard-caveat"><strong>Key Lesson:</strong> Avoiding huge drops boosts long-term compounding almost as much as finding higher gains.</p>
+          </article>
+
+          <!-- 2. Annualized Volatility -->
+          <article class="metric-card" data-mcat="efficiency">
+            <div class="mcard-top">
+              <span class="mcard-cat">BUMPINESS</span>
+              <span class="mcard-bench">Scale by √Trading Bars</span>
+            </div>
+            <h3>Annualized Volatility (<code>σ</code>)</h3>
+            <div class="formula-well">
+              <code>Annual Vol = Daily StdDev × √252   (or √365 for 24/7 Crypto)</code>
+            </div>
+            <p>Converts daily bumpiness into a yearly number. Because there are ~252 stock-market trading days per year, a strategy that typically wiggles <code>1.0%</code> per day has <code>1.0% × √252 ≈ 15.9%</code> annualized volatility.</p>
+            <p class="mcard-caveat"><strong>Beginner Rule:</strong> Always match the <code>√N</code> factor to your asset's bars per year (never annualize hourly crypto with √252!).</p>
+          </article>
+
+          <!-- 3. Sharpe Ratio -->
+          <article class="metric-card" data-mcat="efficiency">
+            <div class="mcard-top">
+              <span class="mcard-cat">EFFICIENCY</span>
+              <span class="mcard-bench">Good: 1.2 – 2.5</span>
+            </div>
+            <h3>Sharpe Ratio (Return per Unit of Risk)</h3>
+            <div class="formula-well">
+              <code>Sharpe = (Annual Return − Risk-Free Rate) / Annual Volatility</code>
+            </div>
+            <p>The #1 score in quant competitions. <strong>Example:</strong> Earning <code>18%</code>/yr with <code>12%</code> volatility gives <code>18 / 12 = 1.50</code>. Below <code>0.5</code> is weak; <code>1.2–2.2</code> is strong; above <code>3.5</code> in a beginner backtest usually means you have a look-ahead bug!</p>
+            <p class="mcard-caveat"><strong>Blind Spot:</strong> Treats sudden upward windfalls as "volatility risk" just like downward crashes.</p>
+          </article>
+
+          <!-- 4. Sortino Ratio -->
+          <article class="metric-card" data-mcat="efficiency">
+            <div class="mcard-top">
+              <span class="mcard-cat">DOWNSIDE EFFICIENCY</span>
+              <span class="mcard-bench">Target: &gt; 1.6</span>
+            </div>
+            <h3>Sortino Ratio</h3>
+            <div class="formula-well">
+              <code>Sortino = (Annual Return − Target) / Downside Volatility</code>
+            </div>
+            <p>Fixes Sharpe's biggest flaw by measuring volatility <strong>only across losing days</strong>. Good upside jumps are never punished.</p>
+            <p class="mcard-caveat"><strong>When Essential:</strong> Evaluating trend-following strategies that lose small amounts often and occasionally catch huge +15% rallies.</p>
+          </article>
+
+          <!-- 5. Max Drawdown & Calmar -->
+          <article class="metric-card" data-mcat="tail">
+            <div class="mcard-top">
+              <span class="mcard-cat">WORST PAIN</span>
+              <span class="mcard-bench">Calmar Target: &gt; 1.0</span>
+            </div>
+            <h3>Max Drawdown (MDD) &amp; Calmar Ratio</h3>
+            <div class="formula-well">
+              <code>MDD = Worst Drop From Peak  |  Calmar = CAGR / |MDD|</code>
+            </div>
+            <p>If your account peaked at $120 and dropped to $90 before recovering, Max Drawdown is <code>−25%</code>. Note the painful recovery math: a <code>−50%</code> loss requires a <code>+100%</code> gain just to break even! <code>Calmar = 24% CAGR / 12% MDD = 2.0</code>.</p>
+            <p class="mcard-caveat"><strong>Check Both:</strong> Look at worst depth (<code>−%</code>) AND longest time spent waiting to break even.</p>
+          </article>
+
+          <!-- 6. Win Rate, Payoff & Profit Factor -->
+          <article class="metric-card" data-mcat="sizing">
+            <div class="mcard-top">
+              <span class="mcard-cat">TRADE MATH</span>
+              <span class="mcard-bench">Profit Factor &gt; 1.35</span>
+            </div>
+            <h3>Win Rate, Payoff Ratio &amp; Profit Factor</h3>
+            <div class="formula-well">
+              <code>Expectancy = (Win% × Avg Win) − (Loss% × Avg Loss)</code>
+            </div>
+            <p>Winning 70% of trades still loses money if winners make $10 and losers lose $40! <strong>Example:</strong> A trend bot winning <code>40%</code> of trades that makes <code>+$250</code> on wins and loses <code>−$100</code> on losses earns <code>0.4×250 − 0.6×100 = +$40/trade</code>.</p>
+            <p class="mcard-caveat"><strong>Profit Factor:</strong> Total Dollars Won ÷ Total Dollars Lost. Above <code>1.35</code> after fees is solid.</p>
+          </article>
+
+          <!-- 7. Rank IC -->
+          <article class="metric-card" data-mcat="sizing">
+            <div class="mcard-top">
+              <span class="mcard-cat">RAW SIGNAL SCORE</span>
+              <span class="mcard-bench">Useful IC: 0.03 – 0.12</span>
+            </div>
+            <h3>Information Coefficient (Rank IC)</h3>
+            <div class="formula-well">
+              <code>IC = RankCorrelation( Indicator Score Today , Future Return )</code>
+            </div>
+            <p>Tests whether higher indicator scores actually line up with higher future returns—from <code>−1.0</code> (opposite) to <code>+1.0</code> (perfect). Using <em>rank</em> order prevents 1 or 2 crazy outlier days from distorting the score.</p>
+            <p class="mcard-caveat"><strong>Surprising Fact:</strong> Financial markets are noisy—even a tiny <code>IC = +0.05</code> repeated hundreds of times builds strong returns.</p>
+          </article>
+
+          <!-- 8. Turnover & Fee Drag -->
+          <article class="metric-card" data-mcat="sizing">
+            <div class="mcard-top">
+              <span class="mcard-cat">TRADING COSTS</span>
+              <span class="mcard-bench">1 bp = 0.01%</span>
+            </div>
+            <h3>Turnover &amp; Basis Points (<code>bps</code>) Drag</h3>
+            <div class="formula-well">
+              <code>Annual Fee Drag = Yearly Turnover × Cost per Trade (bps)</code>
+            </div>
+            <p>One <strong>basis point (bp)</strong> equals <code>0.01%</code> (so <code>10 bps = 0.10%</code>). If a jumpy strategy flips 100% of its capital <code>100 times/year</code> at <code>10 bps</code> per trade, you automatically lose <code>100 × 0.10% = 10%</code> every year to fees!</p>
+            <p class="mcard-caveat"><strong>Competition Check:</strong> If doubling your assumed fees wipes out your profit, your strategy trades too frequently.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 05: PORTFOLIO SIZING, RISK MANAGEMENT & STOP-LOSSES -->
+    <section class="section" id="risk">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="section-num">SECTION 05</span>
+            <span class="section-divider">/</span>
+            <span class="section-tag">PRELIMINARY V · SURVIVAL &amp; CAPITAL ALLOCATION</span>
+          </div>
+          <h2 class="section-title">Portfolio Sizing, Risk Management &amp; Stop-Losses</h2>
+          <p class="section-subtitle">
+            Finding a good entry signal is only half the job—<strong>bet sizing and risk control</strong> decide whether your account compounds smoothly or blows up during an unlucky streak. Here is how quants turn raw signals into safe dollar positions and sensible exit rules.
+          </p>
+        </div>
+
+        <!-- Part A: Establish the Basics First -->
+        <div class="basics-explainer-grid">
+          <article class="info-card">
+            <span class="card-badge badge-danger">RULE 1 · SURVIVAL FIRST</span>
+            <h3>Why a Winning Edge Still Goes Broke If Oversized</h3>
+            <p>Imagine a lucky coin that lands heads <strong>60%</strong> of the time. You clearly have a huge edge—yet if you bet 100% of your account on every flip, the very first tails wipes you out to <code>$0</code> forever!</p>
+            <div class="worked-example-box">
+              <strong>Separate Prediction From Sizing</strong>
+              <span>First ask: <em>"Which way / how big will price move?"</em><br />Second ask: <em>"How many dollars can I safely risk if this trade goes wrong?"</em></span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <span class="card-badge badge-accent">RULE 2 · DOLLAR RISK</span>
+            <h3>Position Size ≠ Dollar Risk</h3>
+            <p>Beginners confuse how much stock they buy with how much money they risk. Your real risk is <strong>position shares × distance to your stop-loss</strong>.</p>
+            <div class="worked-example-box">
+              <strong>$10,000 Account Example (Risking 1% = $100)</strong>
+              <span>Stock price = <code>$50</code>. Stop-loss = <code>$48</code> (<code>$2/share</code> risk).<br />Shares to buy = <code>$100 ÷ $2 = 50 shares</code>.<br />Position value = <code>$2,500</code> (25% of account), max normal loss = <strong>1% ($100)</strong>!</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <span class="card-badge badge-warn">RULE 3 · CORRELATION TRAP</span>
+            <h3>Five Look-Alike Bets Equal One Giant Bet</h3>
+            <p>Putting 20% each into 5 tech stocks or 5 altcoins feels diversified—until a market panic hits and all five drop <code>−12%</code> together on the exact same afternoon.</p>
+            <div class="worked-example-box">
+              <strong>True Diversification Check</strong>
+              <span>Diversify across assets that move differently (e.g., Equities + Gold + Bonds + Crypto), and cap total portfolio exposure!</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- Part B: One-by-One Guide to Sizing & Portfolio Allocation -->
+        <div class="subsection-head">
+          <h3>Four Essential Sizing &amp; Portfolio Allocation Methods</h3>
+          <p>Understand each method from simplest single-trade risk caps up to full multi-asset portfolio balancing.</p>
+        </div>
+
+        <div class="deep-dive-stack">
+          <article class="deep-dive-card">
+            <div class="dd-left">
+              <div class="dd-header">
+                <span class="dd-num">01</span>
+                <h4>Fixed-Fractional Risk Sizing (The 1%–2% Rule)</h4>
+                <span class="dd-role">SINGLE-TRADE RISK CAP</span>
+              </div>
+              <p><strong>Plain-English Meaning:</strong> Decide in advance the maximum slice of your account you are willing to lose on any single idea (typically <code>0.5%</code> to <code>2.0%</code>), then shrink or grow your share count based on how wide your stop-loss needs to be.</p>
+              <div class="formula-well">
+                <code>Shares = (Account_Value × Risk_Fraction) / (Entry_Price − Stop_Price)</code>
+                <span class="formula-note">Wider stop-loss automatically forces a smaller position; tighter stop allows a larger one—keeping dollar risk constant!</span>
+              </div>
+            </div>
+            <div class="dd-right">
+              <div class="dd-box-use">
+                <strong>WHY COMPETITIONS REWARD THIS</strong>
+                Even 6 losing trades in a row only dents a 1%-risk account by ~6%, leaving plenty of capital and calm nerves to recover.
+              </div>
+              <div class="dd-box-fail">
+                <strong>WATCH OUT FOR</strong>
+                Never shrink a stop artificially just to buy more shares—that gets you stopped out by normal noise.
+              </div>
+            </div>
+          </article>
+
+          <article class="deep-dive-card">
+            <div class="dd-left">
+              <div class="dd-header">
+                <span class="dd-num">02</span>
+                <h4>Inverse-Volatility Allocation (Risk Parity Across Assets)</h4>
+                <span class="dd-role">MULTI-ASSET BALANCE</span>
+              </div>
+              <p><strong>Plain-English Meaning:</strong> Suppose you trade Bonds (<code>0.5%/day</code> wiggle), Stocks (<code>1.0%/day</code>), and Crypto (<code>4.0%/day</code>). If you split dollars equally (33% each), wild Crypto creates <strong>84% of your portfolio's bumpiness</strong> while Bonds barely matter! Instead, weight each asset inversely to its volatility (<code>1 / σ_i</code>) so every asset contributes equal risk.</p>
+              <div class="formula-well">
+                <code>Weight_i = (1 / σ_i) ÷ Σ (1 / σ_j)</code>
+                <span class="formula-note"><strong>Worked Numbers:</strong> <code>1/0.5 = 2.0</code> (Bonds), <code>1/1.0 = 1.0</code> (Stocks), <code>1/4.0 = 0.25</code> (Crypto). Sum = <code>3.25</code> → Allocations = <strong>61.5% Bonds · 30.8% Stocks · 7.7% Crypto</strong>!</span>
+              </div>
+            </div>
+            <div class="dd-right">
+              <div class="dd-box-use">
+                <strong>REAL-WORLD RESULT</strong>
+                Each sleeve now moves the portfolio by roughly <code>±0.31%/day</code>. No single noisy asset can hijack your entire competition PnL.
+              </div>
+              <div class="dd-box-fail">
+                <strong>WATCH OUT FOR</strong>
+                Update volatility <code>σ_i</code> using a rolling past window (like 20–60 days) so allocations adapt automatically when calm markets turn stormy.
+              </div>
+            </div>
+          </article>
+
+          <article class="deep-dive-card">
+            <div class="dd-left">
+              <div class="dd-header">
+                <span class="dd-num">03</span>
+                <h4>Portfolio Volatility Targeting &amp; Drawdown Brakes</h4>
+                <span class="dd-role">ACCOUNT-LEVEL BRAKES</span>
+              </div>
+              <p><strong>Plain-English Meaning:</strong> Set a steady yearly bumpiness target for your whole portfolio (for example, <code>12%</code> or <code>15%</code> annualized volatility). When markets turn chaotic and portfolio volatility doubles to <code>30%</code>, automatically scale total exposure down to <code>15% / 30% = 50%</code> cash! Add a pre-planned <strong>drawdown brake</strong> (e.g., cut sizes in half if account drops <code>−8%</code> below peak).</p>
+              <div class="formula-well">
+                <code>Exposure_t = Target_Portfolio_Vol / Realized_Portfolio_Vol_{t−1}</code>
+                <span class="formula-note">Always cap maximum leverage (e.g., ≤ 1.5× or 2.0×) during ultra-quiet periods so sudden surprise shocks cannot wipe you out.</span>
+              </div>
+            </div>
+            <div class="dd-right">
+              <div class="dd-box-use">
+                <strong>WHY IT SMOOTHS EQUITY CURVES</strong>
+                Automatically puts more capital to work during calm healthy trends and pulls back into cash during panic crashes.
+              </div>
+              <div class="dd-box-fail">
+                <strong>WATCH OUT FOR</strong>
+                Scaling every tiny daily wiggle causes excessive trading fees—only rebalance weights when target vs. actual drifts by &gt; 10%.
+              </div>
+            </div>
+          </article>
+
+          <article class="deep-dive-card">
+            <div class="dd-left">
+              <div class="dd-header">
+                <span class="dd-num">04</span>
+                <h4>Fractional Kelly Criterion (The Speed Limit on Bet Size)</h4>
+                <span class="dd-role">OPTIMAL GROWTH LIMIT</span>
+              </div>
+              <p><strong>Plain-English Meaning:</strong> The Kelly formula calculates the mathematically fastest-growing bet fraction given your Win Rate (<code>p</code>) and Payoff Ratio (<code>b</code>). However, Full Kelly assumes you know future probabilities perfectly—which no one does! Betting slightly above Full Kelly actually makes your growth turn <em>negative</em>. Quants therefore bet <strong>Quarter-Kelly to Half-Kelly (0.25×–0.50×)</strong>.</p>
+              <div class="formula-well">
+                <code>Full Kelly: f* = p − (1 − p) / b   |   Safe Practice: Use 0.5 × f*</code>
+                <span class="formula-note">Half-Kelly keeps <strong>75%</strong> of the fastest growth speed while cutting painful account swings by <strong>75%</strong>!</span>
+              </div>
+            </div>
+            <div class="dd-right">
+              <div class="dd-box-use">
+                <strong>USE IT AS A CEILING</strong>
+                Calculate Half-Kelly as an upper speed limit—never let your strategy leverage exceed it.
+              </div>
+              <div class="dd-box-fail">
+                <strong>WATCH OUT FOR</strong>
+                If your backtest win rate was inflated by overfitting, plugging inflated numbers into Full Kelly leads to ruin.
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Expectancy & Safe Sizing Calculator -->
+        <div class="calc-card mt-lg">
+          <div class="calc-left">
+            <span class="panel-kicker">INTERACTIVE SIZING &amp; EXPECTANCY CALCULATOR</span>
+            <h3>Win Rate, Average Payoff &amp; Safe Bet Sizing (Half-Kelly)</h3>
+            <p>Experiment with how Win Rate and Average Win/Loss size determine whether a strategy makes money—and how much of your capital the <strong>Half-Kelly</strong> rule recommends risking.</p>
+
+            <div class="calc-sliders">
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="calcWinRate">Win Rate (<code>p</code>)</label>
+                  <output id="calcWinRateVal" class="mono-val">44%</output>
+                </div>
+                <input type="range" id="calcWinRate" min="20" max="80" value="44" step="1" />
+              </div>
+
+              <div class="control-group">
+                <div class="control-label-row">
+                  <label for="calcPayoff">Payoff Ratio (<code>Avg Win ÷ Avg Loss</code>)</label>
+                  <output id="calcPayoffVal" class="mono-val">2.10×</output>
+                </div>
+                <input type="range" id="calcPayoff" min="0.5" max="4.0" value="2.1" step="0.05" />
+              </div>
+            </div>
+          </div>
+
+          <div class="calc-right">
+            <div class="calc-results-grid">
+              <div class="calc-stat">
+                <span>Minimum Win Rate Needed</span>
+                <strong id="outBreakeven">32.3%</strong>
+                <small>Below this, strategy loses money</small>
+              </div>
+              <div class="calc-stat">
+                <span>Average Gain Per $1 Risked</span>
+                <strong id="outExpectancy">+0.36 R</strong>
+                <small><code>Win% × Payoff − Loss%</code></small>
+              </div>
+              <div class="calc-stat">
+                <span>Profit Factor</span>
+                <strong id="outProfitFactor">1.65</strong>
+                <small><code>Total Wins ÷ Total Losses</code></small>
+              </div>
+              <div class="calc-stat highlight-stat">
+                <span>Safe Bet Fraction (Half-Kelly)</span>
+                <strong id="outHalfKelly">8.7%</strong>
+                <small id="outFullKellyNote">Full Kelly: 17.3% (too bumpy!)</small>
+              </div>
+            </div>
+            <div class="kelly-archetype-bar" id="kellyArchetypeNote">
+              <strong>Strategy Style:</strong> Trend / Breakout profile (wins fewer than half the time, but big winners pay for small cuts).
+            </div>
+          </div>
+        </div>
+
+        <!-- Part C: Focused Guide on Stop-Losses -->
+        <div class="subsection-head">
+          <h3>Stop-Losses Explained: Protecting Trades Without Getting Noise-Trapped</h3>
+          <p>A stop-loss is an automatic exit rule that closes a trade if the market proves your hypothesis wrong. Good stops adapt to volatility; bad stops sit inside everyday random wiggles.</p>
+        </div>
+
+        <div class="stoploss-grid">
+          <article class="info-card">
+            <span class="card-badge badge-accent">STOP TYPE 01</span>
+            <h3>Volatility-Based Hard Stop</h3>
+            <p>Never place an arbitrary <code>−1%</code> stop on an asset that normally swings <code>±1.5%</code> per day—you will get stopped out for a guaranteed loss before your trade even has a chance!</p>
+            <div class="formula-well">
+              <code>Stop_Long = Entry − (k × ATR_t)   (typical k = 2.0 to 3.0)</code>
+            </div>
+            <div class="worked-example-box">
+              <strong>Worked Example</strong>
+              <span>Entry = <code>$100</code>, daily <code>ATR = $1.80</code>. A <code>2.5 × ATR</code> stop sits at <code>$100 − $4.50 = $95.50</code>—safely outside normal daily noise.</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <span class="card-badge badge-warn">STOP TYPE 02</span>
+            <h3>Ratcheting Trailing Stop</h3>
+            <p>As a winning trend rises to new highs, a trailing stop ratchets upward underneath the peak (never moving down!) to lock in gains while leaving room for the trend to keep running.</p>
+            <div class="formula-well">
+              <code>Trail_t = max( Trail_{t−1} , Highest_Close_Since_Entry − k × ATR_t )</code>
+            </div>
+            <div class="worked-example-box">
+              <strong>Important Warning</strong>
+              <span>Trailing stops help <strong>trend strategies</strong>, but often <strong>hurt mean-reversion</strong> trades! Always test the stop multiplier <code>k</code> in backtests—never assume it helps blindly.</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <span class="card-badge badge-danger">STOP TYPE 03</span>
+            <h3>Time Stops &amp; Gap Slippage</h3>
+            <p><strong>Time Stop:</strong> If a short-term bounce trade hasn't worked after <code>h</code> bars (e.g., 10 bars), exit! Dead capital tied up in stale trades earns zero and risks sudden surprise shocks.</p>
+            <p><strong>Gap Reality:</strong> A stop order at <code>$95.50</code> does <em>not</em> guarantee a <code>$95.50</code> fill! If bad news hits overnight and the market opens at <code>$90.00</code>, you exit at <code>$90.00</code>—which is why position sizing matters even with stops.</p>
+          </article>
+        </div>
+
+        <!-- Annotated Risk & Stop-Loss Case Studies -->
+        <div class="lab-card mt-lg">
+          <div class="lab-top-bar">
+            <div>
+              <span class="panel-kicker">ANNOTATED CASE STUDIES · RISK &amp; STOP-LOSSES</span>
+              <h3>Seeing Stop Placement &amp; Volatility Parity in Action</h3>
+            </div>
+            <div class="segmented-control" id="riskCaseTabs" aria-label="Select Risk Case Study">
+              <button type="button" class="seg-btn active" data-rcase="tight_vs_atr">Case 1: Tight 1% vs. 2.5×ATR Stop</button>
+              <button type="button" class="seg-btn" data-rcase="trailing">Case 2: Ratcheting Trailing Stop</button>
+              <button type="button" class="seg-btn" data-rcase="vol_parity">Case 3: Equal-$ vs. Inverse-Vol Portfolio</button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap risk-canvas-wrap">
+            <canvas id="riskStopCanvas" aria-label="Annotated Risk Management and Stop-Loss Case Study Graph"></canvas>
+          </div>
+
+          <div class="case-walkthrough-panel">
+            <div class="case-wt-head">
+              <h4 id="rcTitle">Case 1: Why Tight Fixed Stops Get Noise-Trapped While ATR Stops Survive</h4>
+              <span class="hint-text">Match pins ① ② ③ directly on the chart above</span>
+            </div>
+            <div class="case-steps-grid">
+              <div class="case-step-card">
+                <span class="pin-badge">1</span>
+                <p id="rcStep1"><strong>Entry at $100:</strong> Signal triggers a long entry. A beginner sets a tight 1% stop at $99, while the quant sets a 2.5×ATR stop at $95.50.</p>
+              </div>
+              <div class="case-step-card">
+                <span class="pin-badge pin-amber">2</span>
+                <p id="rcStep2"><strong>Normal Pullback ($98.30):</strong> Random noise dips price −1.7%. The beginner gets stopped out for a loss—while the ATR stop stays intact!</p>
+              </div>
+              <div class="case-step-card">
+                <span class="pin-badge">3</span>
+                <p id="rcStep3"><strong>Trend Captures $116:</strong> Price rebounds cleanly to $116. The ATR-stopped trade rides the entire +16% move that the tight stop missed.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 06: BACKTESTING A HYPOTHESIS HONESTLY -->
+    <section class="section section-tinted" id="backtesting">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="section-num">SECTION 06</span>
+            <span class="section-divider">/</span>
+            <span class="section-tag">PRELIMINARY VI · HONEST TESTING</span>
+          </div>
+          <h2 class="section-title">Backtesting a Hypothesis Without Fooling Yourself</h2>
+          <p class="section-subtitle">
+            A <strong>backtest</strong> simulates how your rules would have traded on historical data. Here is the catch: it is terrifyingly easy to build a fake backtest that looks amazing on past data and crashes the moment a competition runs it on unseen live data. You must design backtests to <em>try to break</em> your idea, not flatter it.
+          </p>
+        </div>
+
+        <!-- Interactive Hypothesis & Friction Backtester -->
+        <div class="lab-card">
+          <div class="lab-top-bar">
+            <div>
+              <span class="panel-kicker">INTERACTIVE BACKTEST LAB</span>
+              <h3>Test Strategies, Trading Fees &amp; the #1 Beginner Coding Bug</h3>
+            </div>
+            <div class="lab-top-controls">
+              <div class="segmented-control" id="btStrategySelect">
+                <button type="button" class="seg-btn active" data-strat="adaptive">Regime-Aware Hybrid</button>
+                <button type="button" class="seg-btn" data-strat="trend">EMA Trend Strategy</button>
+                <button type="button" class="seg-btn" data-strat="meanrev">Z-Score Mean Reversion</button>
+              </div>
+              <button type="button" class="btn-ghost-sm" id="btnReseedBt">↻ New Market Path</button>
+            </div>
+          </div>
+
+          <div class="leak-alert" id="btLeakBanner" hidden>
+            <strong>⚠ TIME-TRAVEL BUG ACTIVE (<code>pos_t = signal_t</code> instead of <code>signal_{t-1}</code>):</strong>
+            Look at that unrealistically smooth skyrocket! By forgetting <code>.shift(1)</code> in Python, your backtest peeks at today's closing price at 4:00 PM to "decide" to buy today at 9:30 AM—physically impossible in real markets!
+          </div>
+
+          <div class="bt-controls-grid">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="btCostSlider">Fee + Slippage / Trade</label>
+                <output id="btCostVal" class="mono-val">8 bps</output>
+              </div>
+              <input type="range" id="btCostSlider" min="0" max="35" value="8" step="1" />
+              <span class="control-hint">Watch blue (Gross) vs. green (Net) split apart as fees rise</span>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="btLookbackSlider">Indicator Lookback</label>
+                <output id="btLookbackVal" class="mono-val">24 days</output>
+              </div>
+              <input type="range" id="btLookbackSlider" min="8" max="60" value="24" step="2" />
+              <span class="control-hint">Shorter windows flip positions more often (higher fee drag)</span>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label for="btVolTargetSlider">Target Risk Level</label>
+                <output id="btVolTargetVal" class="mono-val">14%</output>
+              </div>
+              <input type="range" id="btVolTargetSlider" min="6" max="28" value="14" step="2" />
+              <span class="control-hint">Automatically shrinks position when volatility spikes</span>
+            </div>
+
+            <div class="control-group leak-toggle-group">
+              <span class="control-static-label">See the #1 Beginner Bug</span>
+              <label class="switch-row" for="btLeakToggle">
+                <input type="checkbox" id="btLeakToggle" />
+                <span class="switch-slider"></span>
+                <span class="switch-text">Inject 1-Bar Look-Ahead Leak</span>
+              </label>
+              <span class="control-hint">Toggle on to see fake Sharpe inflation</span>
+            </div>
+          </div>
+
+          <div class="canvas-wrap bt-canvas-wrap">
+            <canvas id="backtestCanvas" aria-label="Backtest Equity Curve and Underwater Drawdown Simulation"></canvas>
+          </div>
+
+          <div class="chart-legend-strip">
+            <span class="legend-item"><i class="swatch swatch-net"></i> Net Equity (Real World After Fees)</span>
+            <span class="legend-item"><i class="swatch swatch-gross"></i> Gross Equity (Pretend 0-Fee World)</span>
+            <span class="legend-item"><i class="swatch swatch-bench"></i> Buy &amp; Hold Benchmark</span>
+            <span class="legend-item"><i class="swatch swatch-dd"></i> Drawdown Below Peak (%)</span>
+            <span class="legend-readout">Dashed vertical line = Unseen Test Period starts here (last 30%)</span>
+          </div>
+
+          <div class="tearsheet-strip" id="btTearsheet">
+            <div class="ts-cell">
+              <span class="ts-label">NET CAGR</span>
+              <strong class="ts-val" id="tsCagr">—</strong>
+            </div>
+            <div class="ts-cell">
+              <span class="ts-label">NET SHARPE</span>
+              <strong class="ts-val" id="tsSharpe">—</strong>
+            </div>
+            <div class="ts-cell">
+              <span class="ts-label">UNSEEN SHARPE</span>
+              <strong class="ts-val" id="tsOosSharpe">—</strong>
+            </div>
+            <div class="ts-cell">
+              <span class="ts-label">SORTINO</span>
+              <strong class="ts-val" id="tsSortino">—</strong>
+            </div>
+            <div class="ts-cell">
+              <span class="ts-label">MAX DRAWDOWN</span>
+              <strong class="ts-val text-danger" id="tsMdd">—</strong>
+            </div>
+            <div class="ts-cell">
+              <span class="ts-label">CALMAR</span>
+              <strong class="ts-val" id="tsCalmar">—</strong>
+            </div>
+            <div class="ts-cell">
+              <span class="ts-label">TURNOVER / YR</span>
+              <strong class="ts-val" id="tsTurnover">—</strong>
+            </div>
+            <div class="ts-cell">
+              <span class="ts-label">FEE DRAG / YR</span>
+              <strong class="ts-val text-warn" id="tsCostDrag">—</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chronological Splits & Parameter Plateaus -->
+        <div class="two-col-grid mt-lg">
+          <div class="arch-box">
+            <span class="tag-mono">GOLDEN RULE: NEVER MIX FUTURE &amp; PAST</span>
+            <h3>Split Chronologically: Explore → Tune → Final Test</h3>
+            <p class="box-intro">Unlike normal machine learning where you randomly shuffle rows, market data moves forward in time. You must split your timeline strictly in order and lock the final slice inside a vault until your code is finished:</p>
+            <div class="wf-diagram" aria-label="Chronological and Walk-Forward Validation Windows">
+              <div class="wf-fold">
+                <span class="wf-label">Single Split</span>
+                <div class="wf-bar">
+                  <span class="wf-seg seg-train" style="width:45%">Explore Data</span>
+                  <span class="wf-seg seg-val" style="width:26%">Tune &amp; Select</span>
+                  <span class="wf-seg seg-purge" style="width:5%" title="Buffer Gap">Gap</span>
+                  <span class="wf-seg seg-test" style="width:24%">Locked Test</span>
+                </div>
+              </div>
+              <div class="wf-fold">
+                <span class="wf-label">Walk-Fwd 1</span>
+                <div class="wf-bar">
+                  <span class="wf-seg seg-train" style="width:42%">Train</span>
+                  <span class="wf-seg seg-purge" style="width:5%">Gap</span>
+                  <span class="wf-seg seg-test" style="width:18%">Unseen 1</span>
+                </div>
+              </div>
+              <div class="wf-fold">
+                <span class="wf-label">Walk-Fwd 2</span>
+                <div class="wf-bar">
+                  <span class="wf-seg seg-pad" style="width:18%"></span>
+                  <span class="wf-seg seg-train" style="width:42%">Train</span>
+                  <span class="wf-seg seg-purge" style="width:5%">Gap</span>
+                  <span class="wf-seg seg-test" style="width:18%">Unseen 2</span>
+                </div>
+              </div>
+            </div>
+            <p class="wf-caption">In <strong>Walk-Forward</strong> testing, you train on past months, test on the next unseen month, roll forward, and stitch only the green unseen segments together.</p>
+          </div>
+
+          <div class="arch-box">
+            <span class="tag-mono">AVOIDING CURVE-FITTING</span>
+            <h3>Look for Broad Plateaus, Not Lucky Spikes</h3>
+            <p class="box-intro">If your strategy looks amazing with a <code>22-day</code> lookback but falls apart at <code>20</code> or <code>24</code> days, you didn't find a real market law—you just memorized historical noise. A genuine edge works across a whole neighborhood:</p>
+            <div class="plateau-grid">
+              <div class="plateau-box">
+                <span class="plateau-title text-danger">✗ Lucky Spike (Overfit!)</span>
+                <div class="plateau-bars" aria-hidden="true">
+                  <div class="p-bar" style="height:22%"></div>
+                  <div class="p-bar" style="height:28%"></div>
+                  <div class="p-bar spike-hot" style="height:95%"></div>
+                  <div class="p-bar" style="height:31%"></div>
+                  <div class="p-bar" style="height:18%"></div>
+                </div>
+                <div class="plateau-labels"><span>N=16</span><span>N=20</span><span>N=22</span><span>N=24</span><span>N=28</span></div>
+              </div>
+
+              <div class="plateau-box">
+                <span class="plateau-title text-accent">✓ Broad Stable Plateau (Real!)</span>
+                <div class="plateau-bars" aria-hidden="true">
+                  <div class="p-bar plateau-good" style="height:68%"></div>
+                  <div class="p-bar plateau-good" style="height:76%"></div>
+                  <div class="p-bar plateau-good" style="height:80%"></div>
+                  <div class="p-bar plateau-good" style="height:75%"></div>
+                  <div class="p-bar plateau-good" style="height:67%"></div>
+                </div>
+                <div class="plateau-labels"><span>N=16</span><span>N=20</span><span>N=24</span><span>N=28</span><span>N=32</span></div>
+              </div>
+            </div>
+            <p class="wf-caption">Also keep <strong>signal prediction</strong> separate from <strong>position sizing and stop-losses</strong>—test stop rules explicitly rather than assuming any stop-loss automatically helps.</p>
+          </div>
+        </div>
+
+        <!-- 6 Common Beginner Traps -->
+        <div class="sins-section mt-lg">
+          <div class="sins-head">
+            <span class="tag-mono">CHECKLIST BEFORE YOU TRUST ANY BACKTEST</span>
+            <h3>6 Traps That Trick Almost Every Beginner</h3>
+          </div>
+          <div class="sins-grid">
+            <div class="sin-card">
+              <span class="sin-num">TRAP 01</span>
+              <h4>Look-Ahead Leakage (Time Travel)</h4>
+              <p><strong>What happens:</strong> Your code uses bar <code>t</code>'s closing price to trade bar <code>t</code>'s return, or calculates an average across the entire 3-year CSV at once.</p>
+              <p class="sin-fix"><strong>How to fix:</strong> Always shift trading signals forward by 1 bar (<code>pos = signal.shift(1)</code>) and compute averages using rolling past windows only.</p>
+            </div>
+            <div class="sin-card">
+              <span class="sin-num">TRAP 02</span>
+              <h4>Testing 500 Settings Until One Wins</h4>
+              <p><strong>What happens:</strong> If you test 500 random indicator combinations on past data, pure luck guarantees a few will look like Sharpe 2.0 winners.</p>
+              <p class="sin-fix"><strong>How to fix:</strong> Count every experiment you try, stick to simple 1–2 parameter ideas, and demand broad parameter plateaus.</p>
+            </div>
+            <div class="sin-card">
+              <span class="sin-num">TRAP 03</span>
+              <h4>Forgetting Trading Fees &amp; Slippage</h4>
+              <p><strong>What happens:</strong> Pretending trades are free. A hyperactive bot trading twice a day loses tens of percent per year to exchange fees and bid-ask spreads.</p>
+              <p class="sin-fix"><strong>How to fix:</strong> Charge realistic round-trip fees + slippage on every position change, and test at 2× fees to be safe.</p>
+            </div>
+            <div class="sin-card">
+              <span class="sin-num">TRAP 04</span>
+              <h4>Peeking at the Final Test Set &amp; Re-Tuning</h4>
+              <p><strong>What happens:</strong> Running your locked test period, disliking the result, changing a parameter, and running it again—turning your test set into training data.</p>
+              <p class="sin-fix"><strong>How to fix:</strong> Touch the final holdout period strictly once after all rules and parameters are frozen.</p>
+            </div>
+            <div class="sin-card">
+              <span class="sin-num">TRAP 05</span>
+              <h4>Testing Only During an Easy Bull Run</h4>
+              <p><strong>What happens:</strong> Celebrating an always-long momentum bot tested only in a roaring bull year when simply buying and holding also soared.</p>
+              <p class="sin-fix"><strong>How to fix:</strong> Slice your backtest across bull markets, flat chop, and crashes separately to see where it actually works.</p>
+            </div>
+            <div class="sin-card">
+              <span class="sin-num">TRAP 06</span>
+              <h4>Assuming Stops &amp; Leverage Are Free</h4>
+              <p><strong>What happens:</strong> Cranking up 5× leverage or adding a loose stop-loss without modeling overnight gaps or margin liquidations.</p>
+              <p class="sin-fix"><strong>How to fix:</strong> Scale positions inversely to volatility and test how stop placement behaves across different holding periods.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 07: PUTTING IT ALL TOGETHER — WORKFLOW OF A QUANT PROJECT -->
+    <section class="section" id="workflow">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="section-num">SECTION 07</span>
+            <span class="section-divider">/</span>
+            <span class="section-tag">PUTTING IT ALL TOGETHER · END-TO-END RESEARCH</span>
+          </div>
+          <h2 class="section-title">Workflow of a Quant Project</h2>
+          <p class="section-subtitle">
+            Now that you know how trends, regimes, indicators, metrics, portfolio sizing, stop-losses, and backtesting work, here is how winning competition teams tie everything together in order: explore the raw data, uncover repeatable quirks, test each quirk in isolation <em>before</em> writing complex trading rules, and then layer on risk sizing and honest validation.
+          </p>
+        </div>
+
+        <!-- Interactive 6-Step Pipeline -->
+        <div class="pipeline-block">
+          <div class="pipeline-header-row">
+            <div>
+              <span class="tag-mono">STEP-BY-STEP RESEARCH LOOP</span>
+              <h3>From Raw Dataset to Final Competition Bot</h3>
+            </div>
+            <span class="hint-text">Click each step below to follow a complete example from start to finish</span>
+          </div>
+
+          <div class="pipeline-steps" role="tablist" aria-label="Quant Project Workflow Stages">
+            <button type="button" class="pipe-node active" data-pipe="0">
+              <span class="pipe-num">01</span>
+              <span class="pipe-name">Explore &amp; Clean Data</span>
+            </button>
+            <button type="button" class="pipe-node" data-pipe="1">
+              <span class="pipe-num">02</span>
+              <span class="pipe-name">Spot a Market Quirk</span>
+            </button>
+            <button type="button" class="pipe-node" data-pipe="2">
+              <span class="pipe-num">03</span>
+              <span class="pipe-name">Measure It Causally</span>
+            </button>
+            <button type="button" class="pipe-node" data-pipe="3">
+              <span class="pipe-num">04</span>
+              <span class="pipe-name">State a Hypothesis</span>
+            </button>
+            <button type="button" class="pipe-node" data-pipe="4">
+              <span class="pipe-num">05</span>
+              <span class="pipe-name">Test the Quirk Alone</span>
+            </button>
+            <button type="button" class="pipe-node" data-pipe="5">
+              <span class="pipe-num">06</span>
+              <span class="pipe-name">Rules, Sizing &amp; Test</span>
+            </button>
+          </div>
+
+          <div class="pipeline-detail-box" id="pipelineDetailBox">
+            <div class="pipe-detail-main">
+              <span class="tag-mono" id="pipeStageKicker">STEP 01 // EXPLORATORY DATA ANALYSIS (EDA)</span>
+              <h4 id="pipeStageTitle">Check for Broken Bars, Fee Rules &amp; Basic Patterns First</h4>
+              <p id="pipeStageDesc">Open the competition CSV and check for missing timestamps, NaN gaps, zero-volume rows, and what fees apply per trade. Split the timeline into Explore, Tune, and Locked Test right away—then plot return histograms and hourly/daily volume patterns on the Explore slice only.</p>
+            </div>
+            <div class="pipe-detail-meta">
+              <div class="pipe-meta-item">
+                <span class="meta-label">CONCRETE EXAMPLE</span>
+                <strong id="pipeDeliverable">We spot hourly crypto data has 5 bps taker fees and big volume spikes at US market open.</strong>
+              </div>
+              <div class="pipe-meta-item">
+                <span class="meta-label">BEGINNER MISTAKE TO AVOID</span>
+                <strong id="pipePitfall" class="text-danger">Copying an old trading bot and grid-searching 100 thresholds on Day 1</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Quirk Discovery & 5-Bucket Tester -->
+        <div class="lab-card mt-lg">
+          <div class="lab-top-bar">
+            <div>
+              <span class="panel-kicker">STEP 05 IN ACTION · QUIRK BUCKET TESTER</span>
+              <h3>How to Test a Market Quirk Before Building a Full Strategy</h3>
+            </div>
+            <div class="lab-top-controls">
+              <div class="segmented-control" id="quirkSelect" aria-label="Select Quirk Case Study">
+                <button type="button" class="seg-btn active" data-quirk="reversion">Case A: Real Bounce Quirk</button>
+                <button type="button" class="seg-btn" data-quirk="volmag">Case B: Quiet Squeeze (Size Only)</button>
+                <button type="button" class="seg-btn" data-quirk="mirage">Case C: Fake Outlier Mirage</button>
+              </div>
+              <div class="segmented-control" id="quirkTargetSelect" aria-label="What Are We Predicting?">
+                <button type="button" class="seg-btn active" data-qtarget="signed">Predict Direction (+/−)</button>
+                <button type="button" class="seg-btn" data-qtarget="abs">Predict Move Size (|Return|)</button>
+              </div>
+              <button type="button" class="btn-ghost-sm" id="btnReseedQuirk">↻ New Sample (360 Bars)</button>
+            </div>
+          </div>
+
+          <p class="box-intro">
+            <strong>How the 5-Bucket Test works:</strong> Take 360 historical bars, sort them from the lowest indicator score (<strong>Q1</strong>) to the highest indicator score (<strong>Q5</strong>), and check the average next-bar outcome in each bucket. On the right, we split the data into the <strong>1st Half</strong> vs. <strong>2nd Half</strong> to make sure the quirk isn't a one-time fluke!
+          </p>
+
+          <div class="canvas-wrap quirk-canvas-wrap">
+            <canvas id="quirkCanvas" aria-label="5-Bucket Quirk Test and First-Half vs Second-Half Stability Graph"></canvas>
+          </div>
+
+          <div class="verdict-banner" id="quirkVerdictBox">
+            <div class="verdict-cell">
+              <span class="ts-label">RANK IC SCORE</span>
+              <strong class="ts-val" id="qvIc">—</strong>
+            </div>
+            <div class="verdict-cell">
+              <span class="ts-label">STRENGTH (T-STAT)</span>
+              <strong class="ts-val" id="qvTstat">—</strong>
+            </div>
+            <div class="verdict-cell">
+              <span class="ts-label">1ST HALF VS 2ND HALF</span>
+              <strong class="ts-val" id="qvSplit">—</strong>
+            </div>
+            <div class="verdict-cell verdict-pass" id="qvDecisionCell">
+              <span class="ts-label">TEAM DECISION</span>
+              <strong class="verdict-badge" id="qvDecision">—</strong>
+            </div>
+          </div>
+
+          <div class="case-walkthrough-panel" id="quirkWalkthrough">
+            <div class="case-wt-head">
+              <h4 id="qwTitle">What This Quirk Test Teaches You</h4>
+            </div>
+            <p id="qwBody" style="font-size:0.88rem;">In <strong>Case A</strong>, Q1 through Q5 rise smoothly like a staircase, the orange median ticks climb alongside the bars, and both the 1st Half and 2nd Half lines trend steadily upward—proving this quirk is real and worth building into a full backtest.</p>
+          </div>
+        </div>
+
+        <!-- Competition Team Field Rules: Do's & Don'ts -->
+        <div class="rules-dos-donts mt-lg">
+          <div class="rules-card rules-do">
+            <span class="tag-mono">COMPETITION WINNING HABITS</span>
+            <h3>Team Do's</h3>
+            <ul class="rules-list">
+              <li><span class="rule-mark">✓</span><div><strong>Start with EDA, not complex ML:</strong> Simple, understandable signals backed by clean data beat complicated black boxes on unseen test data.</div></li>
+              <li><span class="rule-mark">✓</span><div><strong>Keep a shared experiment log:</strong> Write down every hypothesis and setting you test so your team knows how many trials you ran.</div></li>
+              <li><span class="rule-mark">✓</span><div><strong>Know the competition scoring rule:</strong> Check early whether judges rank by Sharpe, Calmar, total PnL, or drawdown caps.</div></li>
+              <li><span class="rule-mark">✓</span><div><strong>Check regime &amp; half-split stability:</strong> Make sure your strategy doesn't earn 90% of its profit from one lucky week.</div></li>
+              <li><span class="rule-mark">✓</span><div><strong>Write clean modular Python:</strong> Keep data loading, signal formulas, and backtest scoring in separate functions so bugs don't hide.</div></li>
+            </ul>
+          </div>
+
+          <div class="rules-card rules-dont">
+            <span class="tag-mono">COMMON DISQUALIFIERS</span>
+            <h3>Team Don'ts</h3>
+            <ul class="rules-list">
+              <li><span class="rule-mark">✗</span><div><strong>Never trade on unshifted bar closes:</strong> Always verify bar <code>t</code> signals trade bar <code>t+1</code>—forgetting <code>.shift(1)</code> ruins real performance.</div></li>
+              <li><span class="rule-mark">✗</span><div><strong>Don't stack redundant indicators:</strong> Four momentum clones don't create wisdom—they just give you more knobs to overfit.</div></li>
+              <li><span class="rule-mark">✗</span><div><strong>Don't ignore fees or slippage:</strong> High-frequency strategies look awesome at 0 bps and bleed out immediately under real exchange fees.</div></li>
+              <li><span class="rule-mark">✗</span><div><strong>Never re-tune after peeking at the holdout:</strong> The moment you adjust parameters to fix a holdout result, your test set is ruined.</div></li>
+              <li><span class="rule-mark">✗</span><div><strong>Don't skip volatility-based sizing:</strong> Fixed dollar bets let one turbulent week erase months of careful compounding.</div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 08: WORKED EXEMPLARY QUANT ALGORITHM WALKTHROUGH -->
+    <section class="section section-tinted" id="exemplar">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-meta">
+            <span class="section-num">SECTION 08</span>
+            <span class="section-divider">/</span>
+            <span class="section-tag">CAPSTONE CASE STUDY · COMPLETE BUILD</span>
+          </div>
+          <h2 class="section-title">Worked Exemplary Quant Algorithm: Start to Finish</h2>
+          <p class="section-subtitle">
+            Let's walk through a complete, realistic competition project from a blank notebook to a finished multi-asset algorithm—showing real data analysis (finding quirks), hypothesis testing (rejecting a bad idea and keeping two good ones), explicit strategy rules, inverse-volatility allocation + ATR stop-losses, and final unseen out-of-sample backtesting.
+          </p>
+        </div>
+
+        <div class="exemplar-chapters">
+          <!-- Chapter 01: Data Analysis & Quirk Finding -->
+          <article class="chapter-block">
+            <div class="chapter-head">
+              <div>
+                <span class="tag-mono">CHAPTER 01 // EXPLORATORY DATA ANALYSIS &amp; QUIRK FINDING</span>
+                <h3>Audit 4 Assets Over 3 Years &amp; Lock Chronological Splits</h3>
+              </div>
+              <span class="card-badge badge-accent">DATA: 4-HOUR BARS · 8 BPS FEES</span>
+            </div>
+            <p class="chapter-sub">
+              <strong>Competition Setup:</strong> We have <code>$100,000</code> starting capital and 3 years of 4-hour price/volume bars across 4 diverse assets (<code>Equity Index</code>, <code>Gold</code>, <code>Tech Basket</code>, <code>Crypto</code>) with <code>8 bps</code> combined fee + slippage per trade. Before testing a single strategy, we split the timeline strictly chronologically: <strong>Months 1–18 = Explore (50%)</strong>, <strong>Months 19–27 = Tune &amp; Sensitivity (25%)</strong>, <strong>Months 28–36 = Locked Final Test (25%)</strong>.
+            </p>
+            <div class="basics-explainer-grid">
+              <div class="worked-example-box">
+                <strong>Step 1A · Data Cleaning &amp; Reality Check</strong>
+                <span>Found 14 missing weekend/holiday timestamps and 2 corrupted zero-price glitches; fixed them cleanly without introducing fake jump returns. Confirmed Crypto (62%/yr vol) swings <strong>4.4×</strong> more violently than Equity Index (14%/yr vol).</span>
+              </div>
+              <div class="worked-example-box">
+                <strong>Step 1B · Quirk A Discovered (Breakouts)</strong>
+                <span>During Explore (Months 1–18), whenever a quiet 20-bar Bollinger Squeeze broke upward alongside <code>RVOL &gt; 1.6×</code>, prices kept drifting higher over the next 12 bars instead of snapping back.</span>
+              </div>
+              <div class="worked-example-box">
+                <strong>Step 1C · Quirk B Discovered (Trend Dips)</strong>
+                <span>During steady uptrends (<code>Close &gt; EMA_60</code> and <code>Efficiency Ratio &gt; 0.28</code>) in calm regimes (<code>VolRatio &lt; 1.6</code>), brief <code>Z_12 &lt; −1.6</code> dips bounced back within 6–8 bars.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 02: Hypothesis Testing -->
+          <article class="chapter-block">
+            <div class="chapter-head">
+              <div>
+                <span class="tag-mono">CHAPTER 02 // FALSIFIABLE HYPOTHESIS TESTING (EXPLORE SLICE ONLY)</span>
+                <h3>Testing Three Candidate Hypotheses — Keeping 2, Rejecting 1</h3>
+              </div>
+              <span class="card-badge badge-muted">5-BUCKET &amp; HALF-SPLIT AUDIT</span>
+            </div>
+            <p class="chapter-sub">
+              Before building any trading bot, we write explicit falsifiable hypotheses and run the 5-Bucket Quintile + 1st-Half vs. 2nd-Half check on Months 1–18. Notice how testing in isolation saves us from a classic rookie mistake (<strong>H3</strong>)!
+            </p>
+            <div class="data-table-wrap">
+              <table class="quant-table">
+                <thead>
+                  <tr>
+                    <th>Hypothesis</th>
+                    <th>What It Predicts</th>
+                    <th>Rank IC</th>
+                    <th>1st Half (Q5−Q1)</th>
+                    <th>2nd Half (Q5−Q1)</th>
+                    <th>Verdict &amp; Lesson</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>H1: Volume-Backed Squeeze Breakout</strong></td>
+                    <td>Tight 20-bar range + <code>RVOL &gt; 1.6×</code> → positive 12-bar drift</td>
+                    <td><code>+0.084</code></td>
+                    <td><code>+0.42%</code> / trade</td>
+                    <td><code>+0.39%</code> / trade</td>
+                    <td><span class="status-pass">PASS · KEEP</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>H2: Trend Pullback Dip-Buy</strong></td>
+                    <td>Uptrend (<code>ER &gt; 0.28</code>, calm vol) + <code>Z_12 &lt; −1.6</code> → 8-bar bounce</td>
+                    <td><code>+0.067</code></td>
+                    <td><code>+0.31%</code> / trade</td>
+                    <td><code>+0.28%</code> / trade</td>
+                    <td><span class="status-pass">PASS · KEEP</span></td>
+                  </tr>
+                  <tr>
+                    <td><strong>H3: Unfiltered RSI &lt; 30 Dip-Buy</strong></td>
+                    <td>Buy ANY time <code>RSI_14 &lt; 30</code> regardless of trend or volatility</td>
+                    <td><code>+0.011</code></td>
+                    <td><code>+0.24%</code> / trade</td>
+                    <td class="text-danger"><code>−0.31%</code> / trade</td>
+                    <td><span class="status-fail">REJECT · TRAP!</span> (Catches falling knives in crashes)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <!-- Chapter 03: Strategy Formulation -->
+          <article class="chapter-block">
+            <div class="chapter-head">
+              <div>
+                <span class="tag-mono">CHAPTER 03 // STRATEGY FORMULATION</span>
+                <h3>Combining Two Complementary Signals (Zero Redundancy, Strictly Causal)</h3>
+              </div>
+              <span class="card-badge badge-accent">SIGNAL_t → EXECUTES AT BAR t+1</span>
+            </div>
+            <p class="chapter-sub">
+              Because H1 (Breakout Momentum) catches explosive starts of new trends while H2 (Trend Pullbacks) catches cheap dips inside established trends, they cover different market states without stacking clone indicators. Every input is evaluated at close of bar <code>t</code> and executed at bar <code>t + 1</code>:
+            </p>
+            <div class="rule-spec-block">
+              <pre>// 1. CAUSAL REGIME SAFETY GATE (checked at bar t close)
+VolRatio_t  = RealizedVol_20(t) / RealizedVol_90(t)
+CalmGate_t  = (VolRatio_t &lt; 1.60)      // Halts dip-buying when crash volatility explodes
+
+// 2. SLEEVE A: SQUEEZE BREAKOUT (H1) — half of sleeve weight (0.50)
+Squeeze_t   = BB_Width_20(t) in lowest 25% of past 90 bars
+Breakout_t  = (Close_t &gt; UpperBB_20(t)) AND (RVOL_20(t) &gt; 1.60)
+Signal_A(t) = +0.50 if Squeeze_t and Breakout_t; hold until Trailing Stop hits
+
+// 3. SLEEVE B: REGIME-GATED UPTREND PULLBACK (H2) — half weight (0.50)
+Uptrend_t   = (Close_t &gt; EMA_60(t)) AND (EfficiencyRatio_24(t) &gt; 0.28)
+Dip_t       = (ZScore_12(t) &lt; -1.60)
+Signal_B(t) = +0.50 if CalmGate_t and Uptrend_t and Dip_t; exit on ZScore_12 &gt; 0 or Stop
+
+// 4. STRICT NEXT-BAR EXECUTION
+TargetWeight_Raw(t+1) = Signal_A(t) + Signal_B(t)</pre>
+            </div>
+          </article>
+
+          <!-- Chapter 04: Portfolio Allocation, Sizing & Stop-Losses -->
+          <article class="chapter-block">
+            <div class="chapter-head">
+              <div>
+                <span class="tag-mono">CHAPTER 04 // RISK MANAGEMENT, ALLOCATION &amp; STOP-LOSSES</span>
+                <h3>Balancing 4 Assets by Volatility + Adding Buffers &amp; Stops</h3>
+              </div>
+              <span class="card-badge badge-warn">15% PORTFOLIO VOL TARGET</span>
+            </div>
+            <p class="chapter-sub">
+              Putting equal <code>$25,000</code> into each asset would let 62%-volatility Crypto dominate 75%+ of our risk! Instead, we allocate inversely to 20-day volatility (<code>1 / σ_i</code>) targeting <code>15%</code> portfolio volatility (~<code>$860/day</code> portfolio swing), and apply clean stop-losses and turnover buffers:
+            </p>
+            <div class="data-table-wrap">
+              <table class="quant-table">
+                <thead>
+                  <tr>
+                    <th>Asset</th>
+                    <th>Annual Vol (<code>σ_i</code>)</th>
+                    <th>Naive Equal-$ Weight</th>
+                    <th>Risk-Parity Weight (<code>∝ 1/σ_i</code>)</th>
+                    <th>Max Capital Allocated</th>
+                    <th>Daily Dollar Risk Contribution</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Equity Index</strong></td>
+                    <td><code>14%</code></td>
+                    <td>25% ($25,000)</td>
+                    <td><strong>34.0%</strong></td>
+                    <td><code>$34,000</code></td>
+                    <td><code>~$215 / day</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Gold</strong></td>
+                    <td><code>16%</code></td>
+                    <td>25% ($25,000)</td>
+                    <td><strong>30.0%</strong></td>
+                    <td><code>$30,000</code></td>
+                    <td><code>~$215 / day</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Tech Basket</strong></td>
+                    <td><code>28%</code></td>
+                    <td>25% ($25,000)</td>
+                    <td><strong>17.0%</strong></td>
+                    <td><code>$17,000</code></td>
+                    <td><code>~$215 / day</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Crypto</strong></td>
+                    <td><code>62%</code></td>
+                    <td>25% ($25,000)</td>
+                    <td><strong>7.7%</strong></td>
+                    <td><code>$7,700</code></td>
+                    <td><code>~$215 / day</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="basics-explainer-grid">
+              <div class="worked-example-box">
+                <strong>Sleeve A Stop · 2.8 × ATR Trailing Stop</strong>
+                <span>Ratchets upward below highest close since breakout entry—locks in big trends without getting shaken out by minor pullbacks.</span>
+              </div>
+              <div class="worked-example-box">
+                <strong>Sleeve B Stop · 2.2 × ATR Hard + 10-Bar Time Stop</strong>
+                <span>Pullback trades must bounce within 10 bars (40 hours) or exit; cuts dead trades quickly without choking short-term dips with tight trailing stops.</span>
+              </div>
+              <div class="worked-example-box">
+                <strong>No-Trade Buffer (10%) &amp; −8% Portfolio Brake</strong>
+                <span>Skips tiny rebalances under 10% drift (cutting fees by 42%), and halves total leverage automatically if portfolio drawdown ever exceeds <code>−8%</code>.</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Chapter 05: Validation & Final Out-of-Sample Backtest -->
+          <article class="chapter-block">
+            <div class="chapter-head">
+              <div>
+                <span class="tag-mono">CHAPTER 05 // PLATEAU VALIDATION &amp; LOCKED OUT-OF-SAMPLE BACKTEST</span>
+                <h3>Final Unseen Test Results (Months 28–36) &amp; Interactive Walkthrough</h3>
+              </div>
+              <span class="card-badge badge-accent">SURVIVES 2× FEES · NO PEEKING</span>
+            </div>
+            <p class="chapter-sub">
+              In Months 19–27 (Tune), we verified a broad flat plateau across lookbacks <code>16–28</code> (Sharpe stayed between <code>1.71–1.86</code>) and froze the model. Running strictly once on the locked Months 28–36 test period proves why <strong>risk management + buffers</strong> matter just as much as the entry signals:
+            </p>
+            <div class="data-table-wrap">
+              <table class="quant-table">
+                <thead>
+                  <tr>
+                    <th>Strategy Version (Unseen Test Slice)</th>
+                    <th>Net CAGR</th>
+                    <th>Net Sharpe</th>
+                    <th>Sortino</th>
+                    <th>Max Drawdown</th>
+                    <th>Calmar</th>
+                    <th>Fee Drag / Yr</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>4-Asset Buy &amp; Hold (Equal-$ Benchmark)</strong></td>
+                    <td><code>+11.4%</code></td>
+                    <td><code>0.57</code></td>
+                    <td><code>0.78</code></td>
+                    <td class="text-danger"><code>−29.4%</code></td>
+                    <td><code>0.39</code></td>
+                    <td><code>−0.1%</code></td>
+                  </tr>
+                  <tr>
+                    <td><strong>Same Signals · Naive Equal-$ Sizing &amp; No Buffer</strong></td>
+                    <td><code>+13.8%</code></td>
+                    <td><code>0.63</code></td>
+                    <td><code>0.85</code></td>
+                    <td class="text-danger"><code>−24.1%</code></td>
+                    <td><code>0.57</code></td>
+                    <td class="text-warn"><code>−6.4%</code></td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td><strong>Full Exemplary Algo (Risk Parity + ATR Stops + Buffer)</strong></td>
+                    <td><code>+21.6%</code></td>
+                    <td><code>1.83</code></td>
+                    <td><code>2.64</code></td>
+                    <td><code>−7.4%</code></td>
+                    <td><code>2.92</code></td>
+                    <td><code>−1.9%</code></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Interactive Exemplary Algo Visual Lab -->
+            <div class="lab-card mt-md">
+              <div class="lab-top-bar">
+                <div>
+                  <span class="panel-kicker">INTERACTIVE WORKED ALGORITHM INSPECTOR</span>
+                  <h3>Inspect the Quirk Audit, ATR Trailing Stop Trade &amp; 3-Year Backtest</h3>
+                </div>
+                <div class="segmented-control" id="exemplarViewTabs" aria-label="Select Exemplary Algo View">
+                  <button type="button" class="seg-btn active" data-eview="backtest">3. Full 3-Year Backtest</button>
+                  <button type="button" class="seg-btn" data-eview="trades">2. Trade &amp; ATR Stop Anatomy</button>
+                  <button type="button" class="seg-btn" data-eview="quirks">1. EDA Quirk Audit (H1/H2 vs H3)</button>
+                </div>
+              </div>
+
+              <div class="lab-controls-grid" id="exFeeControlRow">
+                <div class="control-group">
+                  <div class="control-label-row">
+                    <label for="exFeeSlider">Stress-Test Fee + Slippage</label>
+                    <output id="exFeeVal" class="mono-val">8 bps</output>
+                  </div>
+                  <input type="range" id="exFeeSlider" min="0" max="25" value="8" step="1" />
+                  <span class="control-hint">Try sliding to 16 bps (2× fees) to verify the buffered algo still beats Naive &amp; Benchmark</span>
+                </div>
+                <div class="control-group">
+                  <span class="control-static-label">What This View Shows</span>
+                  <span class="control-hint" id="exCaption" style="font-size:0.81rem; color:var(--ink-secondary);">Comparing our Full Risk-Managed Algo against the exact same signals with Naive Equal-$ sizing and Buy &amp; Hold across Explore (50%), Validate (25%), and Locked Test (25%).</span>
+                </div>
+              </div>
+
+              <div class="canvas-wrap exemplar-canvas-wrap">
+                <canvas id="exemplarCanvas" aria-label="Worked Exemplary Quant Algorithm Visualization"></canvas>
+              </div>
+
+              <div class="exemplar-readout-strip" id="exReadoutStrip">
+                <div class="ts-cell">
+                  <span class="ts-label">FULL ALGO SHARPE</span>
+                  <strong class="ts-val text-accent" id="exFullSharpe">—</strong>
+                </div>
+                <div class="ts-cell">
+                  <span class="ts-label">NAIVE SIZING SHARPE</span>
+                  <strong class="ts-val" id="exNaiveSharpe">—</strong>
+                </div>
+                <div class="ts-cell">
+                  <span class="ts-label">BENCHMARK SHARPE</span>
+                  <strong class="ts-val" id="exBenchSharpe">—</strong>
+                </div>
+                <div class="ts-cell">
+                  <span class="ts-label">FULL ALGO MAX DD</span>
+                  <strong class="ts-val text-danger" id="exFullMdd">—</strong>
+                </div>
+                <div class="ts-cell">
+                  <span class="ts-label">FULL ALGO FEE DRAG</span>
+                  <strong class="ts-val text-warn" id="exFeeDrag">—</strong>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <span class="brand-mark">Q//F</span>
+        <strong>Quant Primer — Beginner's Competition Guide</strong>
+        <p class="footer-disclaimer">Educational study reference for quantitative finance beginners. Nothing on this local site constitutes financial or investment advice.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#top">Back to Top ↑</a>
+        <a href="#basics">Data &amp; Trends</a>
+        <a href="#regimes">Regimes</a>
+        <a href="#indicators">Indicators</a>
+        <a href="#metrics">Metrics</a>
+        <a href="#risk">Risk &amp; Sizing</a>
+        <a href="#backtesting">Backtesting</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#exemplar">Worked Algo</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
